@@ -1,0 +1,59 @@
+/* Rei das Pragas — ajustes locais sobre o layout do site publicado. */
+
+/* Ilustrações: atlas 3 × 3, sem fontes, bibliotecas ou pedidos externos. */
+.pest-icon {
+    display: block;
+    width: 80px;
+    height: 80px;
+    background-image: url("../assets/pragas.png");
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    margin-inline: auto;
+    mix-blend-mode: multiply;
+    flex-shrink: 0;
+}
+/* Mantém o quadrado de 72 px do original; o desenho ocupa mais espaço. */
+.service-icon { width: 56px; height: 56px; }
+#servicos .group > div:has(> .service-icon) { padding: 8px; }
+.pest-baratas    { background-position: 0% 0%; }
+.pest-abelhas    { background-position: 50% 0%; }
+.pest-pombos     { background-position: 100% 0%; }
+.pest-carracas   { background-position: 0% 50%; }
+.pest-ratos      { background-position: 50% 50%; }
+.pest-percevejos { background-position: 100% 50%; }
+.pest-termitas   { background-position: 0% 100%; }
+.pest-outras     { background-position: 50% 100%; }
+.pest-madeiras   { background-position: 100% 100%; }
+
+/* O cabeçalho original excedia a largura de alguns tablets.
+   Só modificamos a faixa onde os três grupos não cabem lado a lado. */
+@media (min-width: 768px) and (max-width: 819px) {
+    header nav { display: none; }
+    header .hidden.md\:flex { display: none; }
+    #mobile-menu-button { display: block; }
+    header div.md\:hidden:has(> #mobile-menu-button) { display:flex; }
+    #mobile-menu:not(.hidden) { display: block; }
+}
+
+/* Âncoras ficam visíveis abaixo do cabeçalho fixo. */
+section[id] { scroll-margin-top: 80px; }
+:focus-visible { outline: 3px solid #f4511e; outline-offset: 3px; }
+
+/* Modal discreto de informação sobre o formulário. */
+#privacidade {
+    border-radius: 1rem;
+    padding: 1.5rem;
+    max-width: min(32rem, calc(100% - 2rem));
+    color: #1f2937;
+    box-shadow: 0 20px 50px rgb(0 0 0 / .25);
+}
+#privacidade::backdrop { background: rgb(17 24 39 / .6); }
+#privacy-title { font-weight: 800; font-size: 1.25rem; color: #115e59; margin-bottom: .75rem; }
+#privacidade p { line-height: 1.6; }
+#close-privacy { display:block; margin:1.25rem 0 0 auto; background:#115e59; color:#fff; padding:.65rem 1.5rem; border-radius:.75rem; font-weight:700; }
+
+/* Respeita a preferência do utilizador por movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
