@@ -79,7 +79,7 @@ backToTop.addEventListener('click', (event) => {
 });
 
 // Formulário de orçamento: prepara a mensagem e abre a conversa no WhatsApp.
-const whatsappNumber = '5521998870597';
+const whatsappNumber = '351966352014';
 const form = document.querySelector('#quote-form');
 const serviceField = document.querySelector('#service-field');
 const phoneField = form.elements.contacto;
