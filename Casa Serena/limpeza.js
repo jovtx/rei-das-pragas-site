@@ -78,14 +78,15 @@ backToTop.addEventListener('click', (event) => {
   window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 });
 
-// Formulário local. O pedido é preparado no navegador, ficando pronto para guardar.
-// Para receber pedidos, é necessário ligar o formulário a um contacto ou servidor real.
+// Formulário de orçamento: prepara a mensagem e abre a conversa no WhatsApp.
+const whatsappNumber = '5521998870597';
 const form = document.querySelector('#quote-form');
 const serviceField = document.querySelector('#service-field');
 const lisbonCheck = document.querySelector('#lisbon-check');
 const confirmation = lisbonCheck.querySelector('input');
 const preview = document.querySelector('#request-preview');
 const requestText = document.querySelector('#request-text');
+const whatsappLink = document.querySelector('#whatsapp-request');
 const formStatus = document.querySelector('#form-status');
 let preparedRequest = '';
 
@@ -135,12 +136,14 @@ form.addEventListener('submit', (event) => {
   if (confirmation.required) requestLines.push('Local de desinfestação: concelho de Lisboa (confirmado).');
   requestLines.push('', 'Descrição:', message);
   preparedRequest = requestLines.join('\n');
+  whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(preparedRequest)}`;
   requestText.textContent = preparedRequest;
   formStatus.textContent = '';
   form.hidden = true;
   preview.hidden = false;
   document.querySelector('#preview-title').focus();
   requestScrollUpdate();
+  window.open(whatsappLink.href, '_blank', 'noopener,noreferrer');
 });
 
 document.querySelector('#edit-request').addEventListener('click', () => {
