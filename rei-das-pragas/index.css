@@ -157,8 +157,6 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0); opa
 .quote-form textarea { resize: vertical; min-height: 110px; }
 .quote-form input::placeholder, .quote-form textarea::placeholder { color: #777f77; }
 .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px #8ba89540; }
-.quote-form .check-row { display: flex; flex-direction: row; align-items: flex-start; padding: 12px; background: var(--sage); border-radius: 10px; font-weight: 500; line-height: 1.45; }
-.check-row input { margin-top: 4px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--green); }
 .full-width { width: 100%; }
 .preview-icon { height: 46px; width: 46px; font-size: 1.3rem; margin-bottom: 18px; }
 .request-preview p { font-size: .93rem; }
@@ -334,3 +332,8 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0); opa
 .footer-links .footer-phone { font-size: clamp(1rem, 1.4vw, 1.2rem); }
 @media (max-width: 1100px) { .band-contact { align-items: flex-start; } }
 @media (max-width: 570px) { .service-contact { padding: 24px 20px; } .contact-number { font-size: clamp(1.4rem, 6vw, 1.8rem); } }
+
+/* Crédito de desenvolvimento */
+.footer-credit { margin-top: 12px; color: #c8d6cb; font-size: .83rem; text-align: right; }
+.footer-credit strong { color: var(--surface); font-weight: 650; }
+@media (max-width: 570px) { .footer-credit { text-align: left; } }

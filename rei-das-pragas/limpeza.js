@@ -82,30 +82,30 @@ backToTop.addEventListener('click', (event) => {
 const whatsappNumber = '5521998870597';
 const form = document.querySelector('#quote-form');
 const serviceField = document.querySelector('#service-field');
-const lisbonCheck = document.querySelector('#lisbon-check');
-const confirmation = lisbonCheck.querySelector('input');
+const phoneField = form.elements.contacto;
 const preview = document.querySelector('#request-preview');
 const requestText = document.querySelector('#request-text');
 const whatsappLink = document.querySelector('#whatsapp-request');
 const formStatus = document.querySelector('#form-status');
 let preparedRequest = '';
 
-function updateLisbonConfirmation() {
-  const needsLisbon = serviceField.value === 'Desinfestação em Lisboa' || serviceField.value === 'Ambos os serviços';
-  lisbonCheck.hidden = !needsLisbon;
-  confirmation.required = needsLisbon;
-  if (!needsLisbon) confirmation.checked = false;
-}
-
 if (form.dataset.defaultService) serviceField.value = form.dataset.defaultService;
-serviceField.addEventListener('change', updateLisbonConfirmation);
-updateLisbonConfirmation();
+
+phoneField.addEventListener('input', () => {
+  phoneField.value = phoneField.value.replace(/[^0-9]/g, '');
+  phoneField.setCustomValidity('');
+});
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const name = String(data.get('nome')).trim();
   const contact = String(data.get('contacto')).trim();
+  if (!/^[0-9]+$/.test(contact)) {
+    phoneField.setCustomValidity('Introduza apenas números.');
+    phoneField.reportValidity();
+    return;
+  }
   const address = String(data.get('localidade')).trim();
   const message = String(data.get('mensagem')).trim();
 
@@ -129,11 +129,10 @@ form.addEventListener('submit', (event) => {
     'Pedido de orçamento — Rei das Pragas Lisboa Controlo',
     '',
     `Nome: ${name}`,
-    `Contacto: ${contact}`,
+    `Telefone: ${contact}`,
     `Serviço: ${data.get('servico')}`,
     `Localidade: ${address}`,
   ];
-  if (confirmation.required) requestLines.push('Local de desinfestação: concelho de Lisboa (confirmado).');
   requestLines.push('', 'Descrição:', message);
   preparedRequest = requestLines.join('\n');
   whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(preparedRequest)}`;
@@ -151,19 +150,6 @@ document.querySelector('#edit-request').addEventListener('click', () => {
   form.hidden = false;
   form.elements.nome.focus();
   requestScrollUpdate();
-});
-
-document.querySelector('#download-request').addEventListener('click', () => {
-  const file = new Blob(['\uFEFF', preparedRequest], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'pedido-orcamento-rei-das-pragas-lisboa-controlo.txt';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  formStatus.textContent = 'O ficheiro está pronto a descarregar.';
 });
 
 document.querySelector('#copy-request').addEventListener('click', async () => {

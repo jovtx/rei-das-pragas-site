@@ -73,7 +73,7 @@
         <p class="form-hint">Preencha os campos para abrir uma conversa no WhatsApp com o seu pedido. Confirme o envio na conversa.</p>
         <div class="form-row">
           <label>Nome <input type="text" name="nome" autocomplete="name" placeholder="O seu nome" required maxlength="100"></label>
-          <label>Telefone ou e-mail <input type="text" name="contacto" placeholder="O seu contacto" required maxlength="150"></label>
+          <label>Telefone <input type="tel" name="contacto" autocomplete="tel" inputmode="numeric" pattern="[0-9]+" title="Introduza apenas números." placeholder="Apenas números" required maxlength="150"></label>
         </div>
         <label>Serviço <select name="servico" id="service-field" required>
           <option value="" selected disabled>Selecione um serviço</option>
@@ -82,7 +82,6 @@
           <option>Ambos os serviços</option>
         </select></label>
         <label>Localidade ou freguesia <input type="text" name="localidade" autocomplete="address-level2" placeholder="Ex.: Arroios, Lisboa" required maxlength="150"></label>
-        <label class="check-row" id="lisbon-check" hidden><input type="checkbox" name="lisboa" value="sim"> <span>Confirmo que a morada do serviço de desinfestação fica no concelho de Lisboa.</span></label>
         <label>O que precisa de limpar ou resolver? <textarea name="mensagem" rows="4" placeholder="Descreva a situação e indique o número de peças, se aplicável." required maxlength="1500"></textarea></label>
         <button class="button button-primary full-width" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">↗</span></button>
       </form>
@@ -91,7 +90,7 @@
         <h3 id="preview-title" tabindex="-1">Pedido pronto para o WhatsApp</h3>
         <p>Confirme o envio da mensagem no WhatsApp. Se a conversa não abrir automaticamente, utilize o botão abaixo.</p>
         <pre id="request-text" tabindex="0"></pre>
-        <div class="preview-actions"><a class="button button-primary" id="whatsapp-request" href="https://wa.me/5521998870597" target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span aria-hidden="true">↗</span></a><button class="button button-outline" type="button" id="download-request">Descarregar</button><button class="button button-outline" type="button" id="copy-request">Copiar pedido</button></div>
+        <div class="preview-actions"><a class="button button-primary" id="whatsapp-request" href="https://wa.me/5521998870597" target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span aria-hidden="true">↗</span></a><button class="button button-outline" type="button" id="copy-request">Copiar pedido</button></div>
         <button class="text-button" type="button" id="edit-request">← Editar pedido</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </div>
@@ -109,6 +108,7 @@
     <div class="footer-links"><strong>Informações</strong><a href="home.html">Página inicial</a><a href="#pedido">Pedir orçamento</a><strong class="footer-contact-title">Contacto telefónico</strong><a class="footer-phone" href="tel:+351966352014" aria-label="Ligar para +351 966 352 014">+351 966 352 014</a></div>
   </div>
   <div class="container footer-bottom"><span>© <span data-year>2026</span> Rei das Pragas Lisboa Controlo</span><span>Desinfestação exclusivamente no concelho de Lisboa.</span></div>
+  <div class="container footer-credit">Site desenvolvido por <strong>jovtx</strong>.</div>
 </footer>
 <a class="back-to-top" href="#topo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</a>
 </body>
