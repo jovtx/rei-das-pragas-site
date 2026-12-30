@@ -198,3 +198,129 @@ section[id] { scroll-margin-top: 80px; }
 @media (max-width: 639px) {
     .cleaning-page #inicio img { object-position: 70% center; }
 }
+
+/* Rei das Pragas — contactos independentes por país e idioma manual. */
+.pest-page .nav-shell { gap:12px; }
+.pest-nav-tools { display:flex; align-items:center; gap:12px; margin-left:auto; flex:none; }
+.pest-nav-wa { display:none; }
+.language-switch {
+    display:inline-flex; align-items:center; gap:0; padding:3px;
+    background:rgb(255 255 255 / .10); border-radius:7px; color:#fff;
+    flex:none;
+}
+.language-switch button { min-width:33px; min-height:31px; border-radius:5px; padding:5px 6px; font-size:.75rem; font-weight:800; letter-spacing:.035em; }
+.language-switch button[aria-pressed="true"] { background:#fff; color:#115e59; }
+.language-switch button[aria-pressed="false"]:hover { background:rgb(255 255 255 / .13); }
+@media(min-width:1100px) {
+    .pest-nav-tools { margin-left:0; }
+    .pest-page .nav-desktop { gap:15px; }
+    .pest-page .pest-nav-wa { display:inline-flex; }
+}
+@media(max-width:414px) {
+    .pest-page .nav-shell { gap:6px; padding-inline:12px; }
+    .pest-page .nav-brand { gap:5px; }
+    .pest-page .nav-brand-icon { width:25px; height:25px; }
+    .pest-page .nav-wordmark { font-size:1rem; }
+    .pest-page .nav-toggle { width:37px; }
+    .pest-nav-tools { gap:5px; }
+    .language-switch { padding:2px; }
+    .language-switch button { min-width:29px; padding-inline:4px; }
+}
+.pest-topbar { background:#131c2a; color:#fff; padding:8px 16px; }
+.pest-topbar-inner { max-width:1280px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.pest-coverage { font-size:.78rem; font-weight:700; letter-spacing:.055em; text-transform:uppercase; }
+.country-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.country-contact-card { min-width:0; display:flex; flex-direction:column; gap:7px; }
+.country-phone,.country-wa { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; min-width:0; gap:6px; text-align:center; line-height:1.25; }
+.country-contact-icon { width:19px;height:19px; flex:none; }
+.country-number { white-space:nowrap; font-weight:850; }
+.country-label { font-size:.78em; font-weight:700; white-space:nowrap; }
+.country-phone:hover,.country-wa:hover { text-decoration:underline; text-underline-offset:3px; }
+.country-wa { background:#25d366; color:#103a24; border-radius:8px; font-size:.86rem; padding:10px 8px; font-weight:800; }
+.country-wa:hover { background:#4ade80; }
+.country-top { display:flex; align-items:center; gap:24px; }
+.country-top .country-contact-card { flex-direction:row; align-items:center; gap:9px; }
+.country-top .country-phone { color:#fff; font-size:.78rem; font-weight:700; }
+.country-top .country-phone .country-contact-icon { width:14px;height:14px;color:#5eead4; }
+.country-top .country-wa { background:transparent;color:#6ee7a0; padding:3px 0; font-size:.75rem; }
+.country-top .country-wa .country-contact-icon { width:15px;height:15px; }
+.country-top .country-wa span { font-size:0; }
+.country-top .country-wa span::after { content:"WhatsApp"; font-size:.75rem; }
+@media(max-width:1050px) {
+    .pest-topbar-inner { flex-direction:column;gap:5px; }
+    .country-top { gap:24px; }
+}
+@media(max-width:600px) {
+    .pest-topbar { padding:8px 9px; }
+    .pest-coverage { text-align:center; font-size:.68rem; letter-spacing:.035em; }
+    .country-top { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .country-top .country-contact-card { flex-direction:column; gap:2px; }
+    .country-top .country-phone { font-size:.74rem;gap:3px; }
+    .country-top .country-phone .country-contact-icon { display:none; }
+    .country-top .country-label { flex-basis:100%;font-size:.75rem;color:#bac7d3; }
+    .country-top .country-wa { font-size:.7rem; }
+}
+.country-menu { margin-top:10px; padding-top:12px; border-top:1px solid rgb(255 255 255 / .2); }
+.country-menu .country-phone { color:#fff; font-size:.83rem; padding:6px 2px; }
+.country-menu .country-phone .country-contact-icon { display:none; }
+.country-menu .country-label { flex-basis:100%; }
+.country-menu .country-wa { font-size:.75rem; }
+.hero-location { display:flex; justify-content:flex-start; }
+.hero-location span { display:inline-block; border:1px solid rgb(255 255 255 / .25); background:rgb(17 24 39 / .55); color:white; border-radius:999px; padding:9px 18px; font-size:.95rem; font-weight:800; }
+.hero-contact { max-width:680px; }
+.hero-contact-caption { color:white; font-weight:750; margin-bottom:13px; font-size:1rem; }
+.country-hero .country-contact-card { padding:7px; border-radius:13px; background:rgb(15 23 42 / .56); border:1px solid rgb(255 255 255 / .22); }
+.country-hero .country-phone { color:#fff; padding:9px 5px; font-size:1rem; }
+.country-hero .country-phone .country-contact-icon { color:#5eead4; }
+.country-hero .country-label { flex-basis:100%; font-size:.8rem; }
+.country-hero .country-wa { min-height:44px; }
+.country-band { max-width:760px; margin-inline:auto; }
+.country-band .country-contact-card { padding:9px; background:rgb(255 255 255 / .13); border:1px solid rgb(255 255 255 / .24); border-radius:14px; }
+.country-band .country-phone { background:#fff; border-radius:9px; color:#115e59; font-size:1rem; padding:13px 8px; }
+.country-light { max-width:760px; margin-inline:auto; }
+.country-light .country-contact-card { border:1px solid #cce3dc; border-radius:13px; background:#fff; padding:8px; }
+.country-light .country-phone { color:#115e59; padding:8px 5px; }
+.country-about { margin-inline:0; }
+.country-info { grid-template-columns:1fr; gap:16px; }
+.country-info .country-contact-card { border:1px solid rgb(255 255 255 / .25); padding:10px; border-radius:12px; background:rgb(255 255 255 / .1); }
+.country-info .country-phone { color:#fff; font-size:1rem; padding:8px 3px; }
+.country-info .country-label { color:#ddfbf1; }
+.country-info .country-wa { color:#103a24; }
+.pest-page #contactos .bg-brand .text-brand-light { color:#dcf8f3; }
+.form-destination { font-size:.85rem; line-height:1.4; font-weight:600; color:#42645e; margin-top:8px; }
+.country-footer { grid-template-columns:1fr;gap:10px; }
+.country-footer .country-phone { justify-content:flex-start;color:#fff;font-size:.82rem; }
+.country-footer .country-wa { justify-content:flex-start;background:transparent;color:#86efac;padding:3px 0;font-size:.8rem; }
+.country-footer .country-contact-icon { width:16px;height:16px; }
+.country-footer .country-label { white-space:nowrap; }
+.pest-floating .country-contact-icon { width:32px;height:32px; }
+#contact-chooser { border-radius:1rem; padding:1.5rem; width:min(470px,calc(100% - 2rem)); color:#1f2937; box-shadow:0 20px 50px rgb(0 0 0 / .25); }
+#contact-chooser::backdrop { background:rgb(17 24 39 / .6); }
+#chooser-title { color:#115e59;font-weight:850;font-size:1.3rem;margin-bottom:.6rem; }
+#contact-chooser > p { font-size:.9rem;margin-bottom:1.2rem; }
+.country-dialog { grid-template-columns:1fr; }
+.country-dialog .country-contact-card { background:#f1f7f5; border-radius:10px; border:1px solid #d5e8e3; padding:10px; }
+.country-dialog .country-phone { color:#115e59;font-size:1rem;padding:6px; }
+#close-contact-chooser { display:block;margin:1rem 0 0 auto;background:#115e59;color:white;padding:.55rem 1.2rem;border-radius:8px;font-weight:700; }
+@media(max-width:767px) {
+    .hero-location { justify-content:center; }
+    .hero-contact { margin-inline:auto; }
+    .country-about { margin-inline:auto; }
+    .country-footer .country-phone,.country-footer .country-wa { justify-content:center; }
+}
+@media(max-width:430px) {
+    .country-grid:not(.country-top):not(.country-menu) { grid-template-columns:1fr; }
+    .country-hero .country-label { flex-basis:auto; }
+    .country-hero .country-contact-card { padding:6px; }
+    .country-hero .country-phone { font-size:.95rem;padding:6px 4px; }
+    .country-hero .country-wa { min-height:36px;padding:8px; }
+    .country-menu .country-wa { font-size:.68rem; }
+    .country-band .country-phone { font-size:.91rem; }
+}
+@media(max-width:639px) {
+    .pest-page #inicio > .relative { padding-top:52px; padding-bottom:52px; }
+    .pest-page #inicio .hero-location { margin-bottom:20px; }
+    .pest-page #inicio h1 { font-size:clamp(1.8rem,8vw,2.25rem); }
+    .pest-page #inicio p.mt-6 { font-size:1.06rem; line-height:1.6; margin-top:17px; }
+    .pest-page #inicio .hero-contact { margin-top:25px; }
+}

@@ -1,38 +1,46 @@
-/* Navegação e formulário partilhados, com configuração isolada por página. */
+/* Navegação, escolha do contacto e formulários. O país do serviço determina o número. */
 (() => {
     "use strict";
-    const isSpanish = document.documentElement.lang.toLowerCase().startsWith("es");
-    const business = isSpanish ? {
-        phone: "34610350355",
-        opening: "¡Hola, NS Prestadora de Servicios!",
-        labels: ["Nombre", "Teléfono", "Servicio", "Mensaje"],
-        openMenu: "Abrir menú", closeMenu: "Cerrar menú"
-    } : {
-        phone: "351966352014",
-        opening: "Olá, Rei das Pragas!",
-        labels: ["Nome", "Telemóvel", "Serviço", "Mensagem"],
-        openMenu: "Abrir menu", closeMenu: "Fechar menu"
-    };
-
+    const cleaning = document.body.classList.contains("cleaning-page");
+    const locale = () => document.documentElement.lang.toLowerCase().startsWith("es") ? "es" : "pt";
+    const phones = {pt:"351966352014",es:"34610350355"};
+    const displayPhones = {pt:"+351 966 352 014",es:"+34 610 350 355"};
+    const countryNames = {pt:{pt:"Portugal",es:"Espanha"},es:{pt:"Portugal",es:"España"}};
     const btn = document.getElementById("mobile-menu-button");
     const menu = document.getElementById("mobile-menu");
     const form = document.getElementById("contact-form");
     const serviceField = document.getElementById("form-service");
+    const country = document.getElementById("form-country");
+    const destination = document.getElementById("form-destination");
+    const defaultDestination = {
+        pt:"Escolha onde necessita do serviço para contactar a equipa certa.",
+        es:"Elige dónde necesitas el servicio para contactar con el equipo adecuado."
+    };
     const setMenuOpen = (open) => {
         menu.classList.toggle("hidden", !open);
         btn.setAttribute("aria-expanded", String(open));
-        btn.setAttribute("aria-label", open ? business.closeMenu : business.openMenu);
+        btn.setAttribute("aria-label", locale() === "es" ? (open ? "Cerrar menú" : "Abrir menú") : (open ? "Fechar menu" : "Abrir menu"));
+    };
+    const updateDestination = () => {
+        if (!country || !destination) return;
+        const c = country.value;
+        if (!phones[c]) destination.textContent = defaultDestination[locale()];
+        else destination.textContent = (locale() === "es" ? "Destino del mensaje: " : "Destino da mensagem: ") + displayPhones[c] + " (" + countryNames[locale()][c] + ")";
     };
     btn.addEventListener("click", () => setMenuOpen(menu.classList.contains("hidden")));
     menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
     document.addEventListener("keydown", event => {
         if (event.key === "Escape" && !menu.classList.contains("hidden")) {
-            setMenuOpen(false);
-            btn.focus();
+            setMenuOpen(false); btn.focus();
         }
     });
     window.matchMedia("(min-width: 1100px)").addEventListener("change", () => setMenuOpen(false));
-
+    document.addEventListener("pestlanguagechange", () => {
+        setMenuOpen(!menu.classList.contains("hidden"));
+        updateDestination();
+    });
+    if (country) country.addEventListener("change",updateDestination);
+    updateDestination();
     document.querySelectorAll("[data-pest], [data-service]").forEach(control => {
         control.addEventListener("click", event => {
             event.preventDefault();
@@ -42,21 +50,39 @@
             if (window.matchMedia("(pointer: fine)").matches) serviceField.focus({preventScroll:true});
         });
     });
-
     form.addEventListener("submit", event => {
         event.preventDefault();
+        const region = cleaning ? "es" : country && country.value;
+        if (!phones[region]) {
+            if (country) country.reportValidity();
+            return;
+        }
         const values = [document.getElementById("form-name").value.trim(),
             document.getElementById("form-phone").value.trim(), serviceField.value.trim(),
             document.getElementById("form-message").value.trim()];
-        const text = business.opening + "\n\n" + business.labels.map((label,i) => `*${label}:* ${values[i]}`).join("\n");
-        window.open(`https://wa.me/${business.phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        const lang = locale();
+        const opening = cleaning ? "¡Hola, NS Prestadora de Servicios!" :
+            lang === "es" ? "¡Hola, Rei das Pragas! Quisiera solicitar un presupuesto de control de plagas." :
+                "Olá, Rei das Pragas! Gostaria de pedir um orçamento de controlo de pragas.";
+        const labels = lang === "es" ? ["Nombre","Teléfono","Servicio","Mensaje"] : ["Nome","Telemóvel","Serviço","Mensagem"];
+        const countryLine = cleaning ? "" : "*" + (lang === "es" ? "País del servicio" : "País do serviço") + ":* " + countryNames[lang][region] + "\n";
+        const text = opening + "\n\n" + countryLine + labels.map((label,i) => `*${label}:* ${values[i]}`).join("\n");
+        window.open(`https://wa.me/${phones[region]}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     });
-
+    const chooser = document.getElementById("contact-chooser");
+    if (chooser) {
+        document.querySelectorAll("[data-choose-contact]").forEach(link => link.addEventListener("click", event => {
+            if (typeof chooser.showModal !== "function") return;
+            event.preventDefault();
+            chooser.showModal();
+        }));
+        document.getElementById("close-contact-chooser").addEventListener("click", () => chooser.close());
+        chooser.querySelectorAll("a").forEach(link => link.addEventListener("click", () => chooser.close()));
+    }
     const privacy = document.getElementById("privacidade");
     document.getElementById("privacy-link").addEventListener("click", event => {
         if (typeof privacy.showModal !== "function") return;
-        event.preventDefault();
-        privacy.showModal();
+        event.preventDefault(); privacy.showModal();
     });
     document.getElementById("close-privacy").addEventListener("click", () => privacy.close());
 })();
