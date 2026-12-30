@@ -5,12 +5,12 @@
     const business = isSpanish ? {
         phone: "34610350355",
         opening: "¡Hola, NS Prestadora de Servicios!",
-        labels: ["Nombre", "Teléfono", "Servicio", "Detalles"],
+        labels: ["Nombre", "Teléfono", "Servicio", "Mensaje"],
         openMenu: "Abrir menú", closeMenu: "Cerrar menú"
     } : {
         phone: "351966352014",
-        opening: "Olá Rei das Pragas Lisboa!",
-        labels: ["Nome", "Telemóvel", "Serviço", "Detalhes"],
+        opening: "Olá, Rei das Pragas!",
+        labels: ["Nome", "Telemóvel", "Serviço", "Mensagem"],
         openMenu: "Abrir menu", closeMenu: "Fechar menu"
     };
 
