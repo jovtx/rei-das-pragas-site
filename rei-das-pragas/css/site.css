@@ -351,3 +351,18 @@ section[id] { scroll-margin-top: 80px; }
     .cleaning-page #inicio p.mt-6 { font-size:1.06rem; line-height:1.6; margin-top:17px; }
     .cleaning-page #inicio .hero-contact { margin-top:25px; }
 }
+
+/* Seletor de idioma da NS: visível em mobile e desktop, com identidade azul. */
+.cleaning-nav-tools { display:flex; align-items:center; gap:12px; margin-left:auto; flex:none; }
+.cleaning-nav-wa { display:none; }
+.cleaning-page .language-switch button[aria-pressed="true"] { color:var(--ns-navy); }
+@media(min-width:1100px) {
+    .cleaning-nav-tools { margin-left:0; }
+    .cleaning-page .cleaning-nav-wa { display:inline-flex; }
+    .cleaning-page .nav-desktop { gap:14px; }
+}
+@media(max-width:414px) {
+    .cleaning-page .nav-shell { gap:6px; padding-inline:12px; }
+    .cleaning-nav-tools { gap:5px; }
+    .cleaning-page .nav-toggle { width:37px; }
+}

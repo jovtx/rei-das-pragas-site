@@ -61,7 +61,7 @@
             document.getElementById("form-phone").value.trim(), serviceField.value.trim(),
             document.getElementById("form-message").value.trim()];
         const lang = locale();
-        const opening = cleaning ? "¡Hola, NS Prestadora de Servicios!" :
+        const opening = cleaning ? (lang === "es" ? "¡Hola, NS Prestadora de Servicios!" : "Olá, NS Prestadora de Serviços!") :
             lang === "es" ? "¡Hola, Rei das Pragas! Quisiera solicitar un presupuesto de control de plagas." :
                 "Olá, Rei das Pragas! Gostaria de pedir um orçamento de controlo de pragas.";
         const labels = lang === "es" ? ["Nombre","Teléfono","Servicio","Mensaje"] : ["Nome","Telemóvel","Serviço","Mensagem"];
