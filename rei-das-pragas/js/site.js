@@ -3,8 +3,8 @@
     "use strict";
     const cleaning = document.body.classList.contains("cleaning-page");
     const locale = () => document.documentElement.lang.toLowerCase().startsWith("es") ? "es" : "pt";
-    const phones = {pt:"351966352014",es:"34610350355"};
-    const displayPhones = {pt:"+351 966 352 014",es:"+34 610 350 355"};
+    const phones = {pt:cleaning ? "351926602850" : "351966352014",es:"34610350355"};
+    const displayPhones = {pt:cleaning ? "+351 926 602 850" : "+351 966 352 014",es:"+34 610 350 355"};
     const countryNames = {pt:{pt:"Portugal",es:"Espanha"},es:{pt:"Portugal",es:"España"}};
     const btn = document.getElementById("mobile-menu-button");
     const menu = document.getElementById("mobile-menu");
@@ -52,7 +52,7 @@
     });
     form.addEventListener("submit", event => {
         event.preventDefault();
-        const region = cleaning ? "es" : country && country.value;
+        const region = country && country.value;
         if (!phones[region]) {
             if (country) country.reportValidity();
             return;
@@ -65,7 +65,7 @@
             lang === "es" ? "¡Hola, Rei das Pragas! Quisiera solicitar un presupuesto de control de plagas." :
                 "Olá, Rei das Pragas! Gostaria de pedir um orçamento de controlo de pragas.";
         const labels = lang === "es" ? ["Nombre","Teléfono","Servicio","Mensaje"] : ["Nome","Telemóvel","Serviço","Mensagem"];
-        const countryLine = cleaning ? "" : "*" + (lang === "es" ? "País del servicio" : "País do serviço") + ":* " + countryNames[lang][region] + "\n";
+        const countryLine = "*" + (lang === "es" ? "País del servicio" : "País do serviço") + ":* " + countryNames[lang][region] + "\n";
         const text = opening + "\n\n" + countryLine + labels.map((label,i) => `*${label}:* ${values[i]}`).join("\n");
         window.open(`https://wa.me/${phones[region]}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     });

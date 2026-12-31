@@ -324,3 +324,30 @@ section[id] { scroll-margin-top: 80px; }
     .pest-page #inicio p.mt-6 { font-size:1.06rem; line-height:1.6; margin-top:17px; }
     .pest-page #inicio .hero-contact { margin-top:25px; }
 }
+
+/* NS — contactos de limpeza para Portugal e Espanha, mantendo a identidade azul. */
+.cleaning-page .pest-topbar { background:#092640; }
+.cleaning-page .country-wa { background:var(--ns-action); color:#fff; }
+.cleaning-page .country-wa:hover { background:var(--ns-action-hover); }
+.cleaning-page .country-top .country-wa { background:transparent; color:var(--ns-sky); }
+.cleaning-page .country-top .country-phone .country-contact-icon,
+.cleaning-page .country-hero .country-phone .country-contact-icon { color:var(--ns-sky); }
+.cleaning-page .country-hero .country-contact-card { background:rgb(8 36 68 / .72); }
+.cleaning-page .country-band .country-phone,
+.cleaning-page .country-light .country-phone,
+.cleaning-page .country-dialog .country-phone,
+.cleaning-page #chooser-title { color:var(--ns-navy); }
+.cleaning-page .country-light .country-contact-card,
+.cleaning-page .country-dialog .country-contact-card { border-color:var(--ns-line); }
+.cleaning-page .country-dialog .country-contact-card { background:var(--ns-paper); }
+.cleaning-page #close-contact-chooser { background:var(--ns-navy); }
+.cleaning-page .country-info .country-label { color:var(--ns-sky); }
+.cleaning-page .country-footer .country-wa { background:transparent; color:var(--ns-sky); }
+.cleaning-page .form-destination { color:var(--ns-navy); }
+@media(max-width:639px) {
+    .cleaning-page #inicio > .relative { padding-top:52px; padding-bottom:52px; }
+    .cleaning-page #inicio .hero-location { margin-bottom:20px; }
+    .cleaning-page #inicio h1 { font-size:clamp(1.8rem,8vw,2.25rem); }
+    .cleaning-page #inicio p.mt-6 { font-size:1.06rem; line-height:1.6; margin-top:17px; }
+    .cleaning-page #inicio .hero-contact { margin-top:25px; }
+}
