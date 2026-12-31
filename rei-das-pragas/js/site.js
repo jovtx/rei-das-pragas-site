@@ -67,6 +67,14 @@
         const labels = lang === "es" ? ["Nombre","Teléfono","Servicio","Mensaje"] : ["Nome","Telemóvel","Serviço","Mensagem"];
         const countryLine = "*" + (lang === "es" ? "País del servicio" : "País do serviço") + ":* " + countryNames[lang][region] + "\n";
         const text = opening + "\n\n" + countryLine + labels.map((label,i) => `*${label}:* ${values[i]}`).join("\n");
+        // Mede a intenção de envio; não confirma a entrega no WhatsApp.
+        try {
+            if (window._paq && typeof window._paq.push === "function") {
+                window._paq.push(["trackEvent", "Formulario", "CliqueEnviar", cleaning ? "limpeza" : "controle_pragas"]);
+            }
+        } catch {
+            // Uma falha nas estatísticas nunca impede a abertura do WhatsApp.
+        }
         window.open(`https://wa.me/${phones[region]}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     });
     const chooser = document.getElementById("contact-chooser");
